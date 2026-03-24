@@ -1,0 +1,45 @@
+{
+  "name": "copy-resource-path",
+  "displayName": "Copy Resource Path",
+  "publisher": "local",
+  "icon": "logo.png",
+  "description": "Copia el path con notación de punto del key bajo el cursor en archivos de i18n",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onLanguage:typescript"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copyResourcePath.copy",
+        "title": "Copy Resource Path"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "copyResourcePath.copy",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus && resourceFilename =~ /^(en|es)\\.ts$/"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "copyResourcePath.copy",
+          "when": "resourceFilename =~ /^(en|es)\\.ts$/",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.70.0",
+    "typescript": "^5.0.0"
+  }
+}
